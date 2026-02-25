@@ -2,18 +2,15 @@ package com.hieptran.demo02wellpciker;
 
 import android.os.Bundle;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.aigestudio.wheelpicker.WheelPicker;
-
-import java.util.Arrays;
-import java.util.List;
-
 public class MainActivity extends AppCompatActivity {
 
-    private WheelPicker wheelPicker;
+    private SingleWheelPicker agePicker;
+    private SingleWheelPicker scorePicker;
+    private TimeWheelPicker timePicker;
+    private TimeWheelPicker workTimePicker;
     private TextView tvResult;
 
     @Override
@@ -21,30 +18,70 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        wheelPicker = findViewById(R.id.wheelPicker);
-        tvResult = findViewById(R.id.tvResult);
+        tvResult    = findViewById(R.id.tvResult);
+        agePicker   = findViewById(R.id.agePicker);
+        scorePicker = findViewById(R.id.scorePicker);
+        timePicker  = findViewById(R.id.timePicker);
+        workTimePicker = findViewById(R.id.workTimePicker);
 
-        // Dữ liệu hiển thị
-        List<String> data = Arrays.asList(
-                "Monday", "Tuesday", "Wednesday",
-                "Thursday", "Friday", "Saturday", "Sunday"
+        setupAgePicker();
+        setupScorePicker();
+        setupTimePicker();
+        setupWorkTimePicker();
+    }
+
+    /** Picker tuổi: 1 → 100 */
+    private void setupAgePicker() {
+        agePicker.setRange(1, 100);
+        agePicker.setSelectedValue(25); // Chọn sẵn 25
+
+        agePicker.setOnValueSelectedListener(value ->
+                tvResult.setText("Tuổi: " + value)
         );
+    }
 
-        wheelPicker.setData(data);
+    /** Picker điểm: 0 → 10 */
+    private void setupScorePicker() {
+        scorePicker.setRange(0, 3600);
+        scorePicker.setSelectedValue(7);
 
-        // Cấu hình WheelPicker
-        wheelPicker.setCyclic(true);         // Cuộn vô hạn
-        wheelPicker.setCurved(true);         // Hiệu ứng cong 3D
-        wheelPicker.setAtmospheric(true);    // Hiệu ứng mờ dần 2 đầu
-        wheelPicker.setVisibleItemCount(5);  // Hiển thị 5 item
-        wheelPicker.setSelectedItemPosition(0); // Mặc định chọn item đầu tiên
+        scorePicker.setOnValueSelectedListener(value ->
+                tvResult.setText("Điểm: " + value)
+        );
+    }
 
-        // Lắng nghe sự kiện chọn item
-        wheelPicker.setOnItemSelectedListener((picker, data1, position) -> {
-            String selected = data1.toString();
-            tvResult.setText("Đã chọn: " + selected);
-            Toast.makeText(this, "Selected: " + selected, Toast.LENGTH_SHORT).show();
-            System.out.println("Selected: " + selected + " | Position: " + position);
+    /** Picker giờ:phút tự do (không giới hạn) */
+    private void setupTimePicker() {
+        timePicker.setTime(8, 30); // Mặc định 08:30
+
+        timePicker.setOnTimeSelectedListener(new TimeWheelPicker.OnTimeSelectedListener() {
+            @Override
+            public void onTimeSelected(int hour, int minute, String formattedTime) {
+                tvResult.setText("Giờ chọn: " + formattedTime);
+            }
+
+            @Override
+            public void onInvalidTime(String message) {
+                tvResult.setText("❌ " + message);
+            }
+        });
+    }
+
+    /** Picker giờ làm việc: chỉ từ 08:00 → 17:30 */
+    private void setupWorkTimePicker() {
+        workTimePicker.setTimeLimit(8, 0, 17, 30);
+        workTimePicker.setTime(9, 0);
+
+        workTimePicker.setOnTimeSelectedListener(new TimeWheelPicker.OnTimeSelectedListener() {
+            @Override
+            public void onTimeSelected(int hour, int minute, String formattedTime) {
+                tvResult.setText("Giờ làm việc: " + formattedTime);
+            }
+
+            @Override
+            public void onInvalidTime(String message) {
+                tvResult.setText("⚠️ " + message);
+            }
         });
     }
 }
