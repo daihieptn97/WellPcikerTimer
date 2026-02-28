@@ -2,8 +2,9 @@ package com.hieptran.demo02wellpciker;
 
 import android.content.Context;
 import android.util.AttributeSet;
+import android.util.Log;
 
-import com.aigestudio.wheelpicker.WheelPicker;
+import com.hieptran.demo02wellpciker.wheelpicker.WheelPicker;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,6 +15,7 @@ import java.util.List;
  */
 public class SingleWheelPicker extends WheelPicker {
 
+    private static final String TAG = "DEBUGWWW";
     private int minValue = 0;
     private int maxValue = 100;
     private OnValueSelectedListener onValueSelectedListener;
@@ -39,12 +41,25 @@ public class SingleWheelPicker extends WheelPicker {
         setCyclic(false);
         setIndicator(true);
 
+
+
+        // ✅ Fix snap ngay trong init của custom picker
         setOnItemSelectedListener((picker, data, position) -> {
+            picker.setSelectedItemPosition(position); // snap về đúng ô
+            int value = minValue + position;
+            Log.d(TAG, "init: " + position + "/" + value);
             if (onValueSelectedListener != null) {
-                int value = minValue + position;
+                 value = minValue + position;
                 onValueSelectedListener.onValueSelected(value);
             }
         });
+
+//        setOnItemSelectedListener((picker, data, position) -> {
+//            if (onValueSelectedListener != null) {
+//                int value = minValue + position;
+//                onValueSelectedListener.onValueSelected(value);
+//            }
+//        });
     }
 
     /**
