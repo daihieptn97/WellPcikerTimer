@@ -56,7 +56,7 @@
 
         <com.hieptran.demo02wellpciker.TimeWheelPicker
             android:id="@+id/timePicker"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="180dp"/>
 
         <!-- Picker giờ làm việc -->
@@ -71,7 +71,6 @@
             android:id="@+id/workTimePicker"
             android:layout_width="wrap_content"
             android:layout_height="180dp"/>
-
 
 
     </LinearLayout>

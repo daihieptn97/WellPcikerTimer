@@ -1,4 +1,4 @@
-package com.aigestudio.wheelpicker.widgets
+package com.hieptran.demo02wellpciker.wheelpicker.widgets
 
 import android.content.Context
 import android.graphics.Typeface
@@ -8,6 +8,13 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import com.aigestudio.wheelpicker.IDebug
 import com.aigestudio.wheelpicker.IWheelPicker
+import com.aigestudio.wheelpicker.widgets.IWheelDatePicker
+import com.aigestudio.wheelpicker.widgets.IWheelDayPicker
+import com.aigestudio.wheelpicker.widgets.IWheelMonthPicker
+import com.aigestudio.wheelpicker.widgets.IWheelYearPicker
+import com.aigestudio.wheelpicker.widgets.WheelDayPicker
+import com.aigestudio.wheelpicker.widgets.WheelMonthPicker
+import com.aigestudio.wheelpicker.widgets.WheelYearPicker
 import com.hieptran.demo02wellpciker.R
 
 import com.hieptran.demo02wellpciker.wheelpicker.WheelPicker

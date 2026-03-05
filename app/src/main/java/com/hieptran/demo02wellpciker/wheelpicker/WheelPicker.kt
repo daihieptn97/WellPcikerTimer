@@ -60,7 +60,8 @@ open class WheelPicker @JvmOverloads constructor(
         private val TAG = WheelPicker::class.java.simpleName
     }
 
-    private val paint: Paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.DITHER_FLAG or Paint.LINEAR_TEXT_FLAG)
+    private val paint: Paint =
+        Paint(Paint.ANTI_ALIAS_FLAG or Paint.DITHER_FLAG or Paint.LINEAR_TEXT_FLAG)
     private val scroller: Scroller = Scroller(context)
     private var tracker: VelocityTracker? = null
 
@@ -410,7 +411,7 @@ open class WheelPicker @JvmOverloads constructor(
      * 是否为强制结束滑动
      */
     private var isForceFinishScroll = false
-    
+
     /**
      * 是否正在滚动
      */
@@ -421,14 +422,14 @@ open class WheelPicker @JvmOverloads constructor(
     init {
         val a = context.obtainStyledAttributes(attrs, R.styleable.WheelPicker)
         val idData = a.getResourceId(R.styleable.WheelPicker_wheel_data, 0)
-        
+
         val dataArray = resources.getStringArray(
             if (idData == 0) R.array.WheelArrayDefault else idData
         )
-        
+
         @Suppress("UNCHECKED_CAST")
         data = dataArray.toList()
-        
+
         itemTextSize = a.getDimensionPixelSize(
             R.styleable.WheelPicker_wheel_item_text_size,
             resources.getDimensionPixelSize(R.dimen.WheelItemTextSize)
@@ -444,21 +445,25 @@ open class WheelPicker @JvmOverloads constructor(
         if (maxWidthText != null) {
             maximumWidthText = maxWidthText
         }
-        selectedItemTextColor = a.getColor(R.styleable.WheelPicker_wheel_selected_item_text_color, -1)
-        itemTextColor = a.getColor(R.styleable.WheelPicker_wheel_item_text_color, -0x777778) // 0xFF888888
+        selectedItemTextColor =
+            a.getColor(R.styleable.WheelPicker_wheel_selected_item_text_color, -1)
+        itemTextColor =
+            a.getColor(R.styleable.WheelPicker_wheel_item_text_color, -0x777778) // 0xFF888888
         itemSpace = a.getDimensionPixelSize(
             R.styleable.WheelPicker_wheel_item_space,
             resources.getDimensionPixelSize(R.dimen.WheelItemSpace)
         )
         isCyclic = a.getBoolean(R.styleable.WheelPicker_wheel_cyclic, false)
         isIndicator = a.getBoolean(R.styleable.WheelPicker_wheel_indicator, false)
-        indicatorColor = a.getColor(R.styleable.WheelPicker_wheel_indicator_color, -0x11cccd) // 0xFFEE3333
+        indicatorColor =
+            a.getColor(R.styleable.WheelPicker_wheel_indicator_color, -0x11cccd) // 0xFFEE3333
         indicatorSize = a.getDimensionPixelSize(
             R.styleable.WheelPicker_wheel_indicator_size,
             resources.getDimensionPixelSize(R.dimen.WheelIndicatorSize)
         )
         isCurtain = a.getBoolean(R.styleable.WheelPicker_wheel_curtain, false)
-        curtainColor = a.getColor(R.styleable.WheelPicker_wheel_curtain_color, -0x77000001) // 0x88FFFFFF
+        curtainColor =
+            a.getColor(R.styleable.WheelPicker_wheel_curtain_color, -0x77000001) // 0x88FFFFFF
         isAtmospheric = a.getBoolean(R.styleable.WheelPicker_wheel_atmospheric, false)
         isCurved = a.getBoolean(R.styleable.WheelPicker_wheel_curved, false)
         itemAlign = a.getInt(R.styleable.WheelPicker_wheel_item_align, ALIGN_CENTER)
@@ -589,7 +594,8 @@ open class WheelPicker @JvmOverloads constructor(
 
     private fun computeFlingLimitY() {
         val currentItemOffset = selectedItemPosition * itemHeight
-        minFlingY = if (isCyclic) Int.MIN_VALUE else -itemHeight * ((data?.size ?: 0) - 1) + currentItemOffset
+        minFlingY = if (isCyclic) Int.MIN_VALUE else -itemHeight * ((data?.size
+            ?: 0) - 1) + currentItemOffset
         maxFlingY = if (isCyclic) Int.MAX_VALUE else currentItemOffset
     }
 
@@ -618,13 +624,13 @@ open class WheelPicker @JvmOverloads constructor(
 
     override fun onDraw(canvas: Canvas) {
         onWheelChangeListener?.onWheelScrolled(scrollOffsetY)
-        
-        if (itemHeight == 0) return 
+
+        if (itemHeight == 0) return
 
         val drawnDataStartPos = -scrollOffsetY / itemHeight - halfDrawnItemCount
         var drawnDataPos = drawnDataStartPos + selectedItemPosition
         var drawnOffsetPos = -halfDrawnItemCount
-        
+
         while (drawnDataPos < drawnDataStartPos + selectedItemPosition + drawnItemCount) {
             var dataStr = ""
             if (isCyclic) {
@@ -648,7 +654,8 @@ open class WheelPicker @JvmOverloads constructor(
                         rectDrawn.top) * 1.0F / (drawnCenterY - rectDrawn.top)
 
                 var unit = 0
-                if (drawnItemCenterY > drawnCenterY) unit = 1 else if (drawnItemCenterY < drawnCenterY) unit = -1
+                if (drawnItemCenterY > drawnCenterY) unit =
+                    1 else if (drawnItemCenterY < drawnCenterY) unit = -1
 
                 var degree = -(1 - ratio) * 90 * unit
                 if (degree < -90) degree = -90f
@@ -684,7 +691,8 @@ open class WheelPicker @JvmOverloads constructor(
                 alpha = if (alpha < 0) 0 else alpha
                 paint.alpha = alpha
             }
-            val itemDrawnCenterY = if (isCurved) drawnCenterY - distanceToCenter else drawnItemCenterY
+            val itemDrawnCenterY =
+                if (isCurved) drawnCenterY - distanceToCenter else drawnItemCenterY
 
             if (selectedItemTextColor != -1) {
                 canvas.save()
@@ -696,7 +704,7 @@ open class WheelPicker @JvmOverloads constructor(
                     @Suppress("DEPRECATION")
                     canvas.clipRect(rectCurrentItem, Region.Op.DIFFERENCE)
                 }
-                
+
                 canvas.drawText(dataStr, drawnCenterX.toFloat(), itemDrawnCenterY.toFloat(), paint)
                 canvas.restore()
 
@@ -778,18 +786,45 @@ open class WheelPicker @JvmOverloads constructor(
             tracker = VelocityTracker.obtain()
         }
         tracker?.addMovement(event)
-        
+
         when (event.action) {
             MotionEvent.ACTION_DOWN -> {
                 parent?.requestDisallowInterceptTouchEvent(true)
                 if (!scroller.isFinished) {
                     scroller.abortAnimation()
                     isForceFinishScroll = true
+
+                    //  FIX: Snap về ô gần nhất ngay khi tay ấn vào lúc đang xoay
+                    val remainder = scrollOffsetY.rem(itemHeight)
+                    val snapOffset = computeDistanceToEndPoint(remainder)
+                    if (snapOffset != 0) {
+                        scrollOffsetY += snapOffset
+                        // Clamp trong giới hạn nếu không cyclic
+                        if (!isCyclic) {
+                            scrollOffsetY = scrollOffsetY.coerceIn(minFlingY, maxFlingY)
+                        }
+                        invalidate()
+                    }
+
+                    // Tính position và fire callback — copy logic từ computeScroll()
+                    val size = data?.size ?: 0
+                    if (size > 0) {
+                        var position = (-scrollOffsetY / itemHeight + selectedItemPosition) % size
+                        position = if (position < 0) position + size else position
+
+                        currentItemPosition = position
+                        onItemSelectedListener?.onItemSelected(this, data!![position], position)
+                        onWheelChangeListener?.onWheelSelected(position)
+                        onWheelChangeListener?.onWheelScrollStateChanged(SCROLL_STATE_IDLE)
+                    }
+
+                    invalidate()
                 }
-                isScrolling = false // 任何按下操作都意味着之前的自动滚动必须结束（如果还在滚的话）
+                isScrolling = false
                 lastPointY = event.y.toInt()
                 downPointY = lastPointY
             }
+
             MotionEvent.ACTION_MOVE -> {
                 if (abs(downPointY - event.y) < touchSlop) {
                     isClick = true
@@ -805,6 +840,7 @@ open class WheelPicker @JvmOverloads constructor(
                     }
                 }
             }
+
             MotionEvent.ACTION_UP -> {
                 parent?.requestDisallowInterceptTouchEvent(false)
                 if (!isClick) {
@@ -836,6 +872,7 @@ open class WheelPicker @JvmOverloads constructor(
                     tracker = null
                 }
             }
+
             MotionEvent.ACTION_CANCEL -> {
                 parent?.requestDisallowInterceptTouchEvent(false)
                 tracker?.recycle()
@@ -855,7 +892,7 @@ open class WheelPicker @JvmOverloads constructor(
 
     override fun computeScroll() {
         if (isForceFinishScroll) return
-        
+
         if (scroller.computeScrollOffset()) {
             onWheelChangeListener?.onWheelScrollStateChanged(SCROLL_STATE_SCROLLING)
             scrollOffsetY = scroller.currY
@@ -866,13 +903,13 @@ open class WheelPicker @JvmOverloads constructor(
                 isScrolling = false
                 val size = data?.size ?: 0
                 if (size > 0) {
-                     var position = (-scrollOffsetY / itemHeight + selectedItemPosition) % size
-                     position = if (position < 0) position + size else position
-                     if (isDebug) Log.i(TAG, "$position:${data!![position]}:$scrollOffsetY")
-                     
-                     currentItemPosition = position
-                     onItemSelectedListener?.onItemSelected(this, data!![position], position)
-                     onWheelChangeListener?.onWheelSelected(position)
+                    var position = (-scrollOffsetY / itemHeight + selectedItemPosition) % size
+                    position = if (position < 0) position + size else position
+                    if (isDebug) Log.i(TAG, "$position:${data!![position]}:$scrollOffsetY")
+
+                    currentItemPosition = position
+                    onItemSelectedListener?.onItemSelected(this, data!![position], position)
+                    onWheelChangeListener?.onWheelSelected(position)
                 }
                 onWheelChangeListener?.onWheelScrollStateChanged(SCROLL_STATE_IDLE)
             }
