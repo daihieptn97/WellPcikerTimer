@@ -1,5 +1,6 @@
 package com.hieptran.demo02wellpciker;
 
+import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.TextView;
@@ -29,9 +30,6 @@ public class MainActivity extends AppCompatActivity {
 //        setupWorkTimePicker();
     }
 
-    /**
-     * Picker tuổi: 1 → 100
-     */
     private void setupAgePicker() {
         agePicker.setRange(1, 100);
         agePicker.setSelectedValue(25); // Chọn sẵn 25
@@ -41,12 +39,24 @@ public class MainActivity extends AppCompatActivity {
         );
     }
 
-    /**
-     * Picker điểm: 0 → 10
-     */
     private void setupScorePicker() {
         scorePicker.setRange(0, 3600);
         scorePicker.setSelectedValue(7);
+
+        scorePicker.setItemTextColor(Color.GREEN);
+        scorePicker.setItemTextSize(80); // sp
+        scorePicker.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+
+
+        DialogConfig cfg = new DialogConfig()
+                .title("Nhập điểm (0 - 3600)")
+                .hint("0 - 3600")
+                .range(0, 3600)
+                .maxLength(4)
+                .prefill(scorePicker.getSelectedValue());
+
+        scorePicker.setDialogConfig(cfg);
+
 
         scorePicker.setOnValueSelectedListener(value ->
                 tvResult.setText("Điểm: " + value)

@@ -448,15 +448,17 @@ open class WheelPicker @JvmOverloads constructor(
         selectedItemTextColor =
             a.getColor(R.styleable.WheelPicker_wheel_selected_item_text_color, -1)
         itemTextColor =
-            a.getColor(R.styleable.WheelPicker_wheel_item_text_color, -0x777778) // 0xFF888888
+            a.getColor(R.styleable.WheelPicker_wheel_item_text_color, -11340920) // 0xFF888888
         itemSpace = a.getDimensionPixelSize(
             R.styleable.WheelPicker_wheel_item_space,
             resources.getDimensionPixelSize(R.dimen.WheelItemSpace)
         )
         isCyclic = a.getBoolean(R.styleable.WheelPicker_wheel_cyclic, false)
         isIndicator = a.getBoolean(R.styleable.WheelPicker_wheel_indicator, false)
+
+
         indicatorColor =
-            a.getColor(R.styleable.WheelPicker_wheel_indicator_color, -0x11cccd) // 0xFFEE3333
+            a.getColor(R.styleable.WheelPicker_wheel_indicator_color, -13253556) // 0xFFEE3333
         indicatorSize = a.getDimensionPixelSize(
             R.styleable.WheelPicker_wheel_indicator_size,
             resources.getDimensionPixelSize(R.dimen.WheelIndicatorSize)
